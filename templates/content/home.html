@@ -1,0 +1,114 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | Assignment Portal{% endblock %}
+{% block meta_description %}Manage assignment orders, track progress, compare pricing, and connect with support.{% endblock %}
+
+{% block content %}
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <p class="eyebrow">Public Assignment &amp; Project Portal</p>
+      <h1>Structured Assignment Workflows, From Request to Delivery</h1>
+      <p class="hero-subtitle">
+        Submit requirements, track order milestones, and manage payments in one organized workspace.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/accounts/register/">Register Now</a>
+        <a class="btn btn-outline" href="/accounts/login/">Login</a>
+        <a class="btn btn-ghost" href="#pricing">View Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro" class="section">
+    <div class="container">
+      <h2>About the Portal</h2>
+      <p>
+        Built with modular Django apps for content, customer accounts, orders, payments, admin review, and enquiries
+        so every stage stays clear and traceable.
+      </p>
+    </div>
+  </section>
+
+  <section id="services" class="section section-alt">
+    <div class="container">
+      <h2>Service Highlights</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Assignment &amp; Task Orders</h3>
+          <p>Structured submission forms, scope notes, and status updates without scattered chats.</p>
+        </article>
+        <article class="card">
+          <h3>Transparent Billing</h3>
+          <p>Clear quotes, payment tracking, and organized records for customers and admins.</p>
+        </article>
+        <article class="card">
+          <h3>Dedicated Support</h3>
+          <p>Direct contact channels for clarifications, revisions, and timeline questions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits" class="section">
+    <div class="container">
+      <h2>Why Teams &amp; Students Use It</h2>
+      <ul class="feature-list">
+        <li><strong>Single source of truth:</strong> Requirements, files, and status stay in one place.</li>
+        <li><strong>Role-separated panels:</strong> Dedicated flows for customers, payments, and administrators.</li>
+        <li><strong>Responsive access:</strong> Review updates cleanly on desktop or mobile browsers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" class="section section-alt">
+    <div class="container">
+      <h2>How It Works</h2>
+      <ol class="steps-list">
+        <li><strong>Create Account:</strong> Register or log in to access your customer entry points.</li>
+        <li><strong>Submit Details:</strong> Share your assignment scope, deadline, and reference files.</li>
+        <li><strong>Confirm &amp; Track:</strong> Approve pricing, complete payment, and monitor progress.</li>
+        <li><strong>Receive &amp; Review:</strong> Download final deliverables and request clarifications if needed.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container cta-box">
+      <h2>Transparent Pricing</h2>
+      <p>Pricing depends on complexity, deliverables, and turnaround time—no hidden surprises.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/accounts/register/">Start an Order</a>
+        <a class="btn btn-outline" href="#contact">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faqs" class="section section-alt">
+    <div class="container">
+      <h2>FAQs Preview</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How do I place my first assignment request?</summary>
+          <p>Register an account, open the order flow, and fill in your requirements and deadline.</p>
+        </details>
+        <details>
+          <summary>Can I update my requirements after submitting?</summary>
+          <p>Yes—reach out via the contact section or your order thread before final delivery.</p>
+        </details>
+        <details>
+          <summary>Are customer and admin areas separate?</summary>
+          <p>Yes, public pages, customer entry points, and admin workflows are kept in dedicated apps.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container cta-box">
+      <h2>Need Help Before Starting?</h2>
+      <p>Have a custom scope or question about timelines? Send an enquiry and our team will respond.</p>
+      <a class="btn btn-primary" href="#contact">Contact Support</a>
+    </div>
+  </section>
+{% endblock %}
