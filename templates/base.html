@@ -4,18 +4,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block meta_description %}Academic and project assignment management portal.{% endblock %}">
   <title>{% block title %}Assignment Portal{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="{% url 'home' %}">Home</a>
-    </nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="{% url 'home' %}">Assignment Portal</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'home' %}#services">Services</a></li>
+          <li><a href="{% url 'home' %}#process">Process</a></li>
+          <li><a href="{% url 'home' %}#pricing">Pricing</a></li>
+          <li><a href="{% url 'home' %}#faqs">FAQs</a></li>
+          <li><a href="{% url 'home' %}#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          {% if user.is_authenticated %}
+            <span class="nav-user">{{ user.username }}</span>
+          {% else %}
+            <a class="btn btn-outline" href="/accounts/login/">Login</a>
+            <a class="btn btn-primary" href="/accounts/register/">Register</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
   </header>
-  <main>
+
+  <main id="main-content" class="site-main">
+    {% if messages %}
+      <div class="container messages-wrapper" role="status" aria-live="polite">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-brand">Assignment Portal</h2>
+        <p>Structured order tracking, transparent pricing, and dedicated support.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'home' %}#services">Services</a></li>
+          <li><a href="{% url 'home' %}#pricing">Pricing</a></li>
+          <li><a href="{% url 'home' %}#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          <li><a href="/accounts/login/">Login</a></li>
+          <li><a href="/accounts/register/">Register</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>&copy; {% now "Y" %} Assignment Portal. All rights reserved.</small>
+    </div>
+  </footer>
+
   <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
 </body>
 </html>
